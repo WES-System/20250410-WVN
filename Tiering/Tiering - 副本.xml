@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<webinfo>
+  <web>
+    <!-- 这里写入“UR的IP” -->
+    <URip>192.168.20.8</URip>
+    
+    <!-- 这里写入“UR的端口” -->
+    <URport>502</URport>
+    
+    <!-- 这里写入“modbus地址” -->
+    <txtdz1>151</txtdz1>
+
+    <!-- 这里写入“modbus值” -->
+    <txtdata1>1</txtdata1>
+
+    <!-- 这里写入“modbus地址” -->
+    <txtdz2>152</txtdz2>
+
+    <!-- 这里写入“modbus值” -->
+    <txtdata2>1</txtdata2>
+
+    <!-- 模板设定 -->
+    <AGVmodel>AA8</AGVmodel>
+    
+    <!-- 这里填入1号货架的地码编号 -->
+    <code1agv>DA7-1</code1agv>
+    <!-- 这里填入2号货架的地码编号 -->
+    <code2agv>DA7-2</code2agv>
+    <!-- 这里填入3号货架的地码编号 -->
+    <code3agv>DA7-3</code3agv>
+    <!-- 这里填入4号货架的地码编号 -->
+    <code4agv>DA7-4</code4agv>
+    <!-- 这里填入5号货架的地码编号 -->
+    <code5agv>DA7-5</code5agv>
+
+    <!-- 这里填入567架位的地码编号 -->
+    <end567>E567M</end567>
+    <!-- 这里填入8架位的地码编号 -->
+    <end8>E8M</end8>
+    <!-- 这里填入9架位的地码编号 -->
+    <end9>E9M</end9>
+  </web>
+</webinfo>

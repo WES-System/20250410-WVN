@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<webinfo>
+  <web>
+    <URip>192.168.20.8</URip>
+    <URport>502</URport>
+    <txtdz1>151</txtdz1>
+    <txtdata1>1</txtdata1>
+    <txtdz2>152</txtdz2>
+    <txtdata2>1</txtdata2>
+    <AGVmodel>AA8</AGVmodel>
+    <code1agv>DAB-1</code1agv>
+    <code2agv>DAB-2</code2agv>
+    <code3agv>DAB-3</code3agv>
+    <code4agv>DAB-4</code4agv>
+    <code5agv>DAB-5</code5agv>
+    <end567>E9K</end567>
+    <end8>E9K</end8>
+    <end9>E9K</end9>
+    <endOOB>E9K</endOOB>
+    <KStart1>Q2</KStart1>
+    <KStart2>Q2</KStart2>
+    <KStart3>Q2</KStart3>
+    <KStart4>Q2</KStart4>
+    <KStart5>1</KStart5>
+    <AGVmodel2>AA9</AGVmodel2>
+	<txtvalue>5</txtvalue>
+  </web>
+</webinfo>
