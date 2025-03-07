@@ -24,9 +24,12 @@ namespace Tiering
 
         public static int ThreadTime = 1000;
 
+        public static string TYPE = "SITE";
+
         public static string gApplicationDirectory = System.AppDomain.CurrentDomain.BaseDirectory + "\\DataBase\\Settings.ini";
         
         public static string Section = "Modbus";
+        public static string AGV = "AGV";
         /// <summary>
         /// 服务器IP地址
         /// </summary>

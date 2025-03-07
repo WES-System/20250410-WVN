@@ -10,6 +10,7 @@ using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
 using TcpServer;
+using System.Net;
 
 namespace Tiering
 {
@@ -32,13 +33,14 @@ namespace Tiering
             string str = await HttpRequest(_httpMethod + _masterSeverIP + _masterUrl + _urlCreatTask, TaskInfo);
 
             JsonData jd = JsonMapper.ToObject(str);
-            if (jd["code"].ToString() == "0")
+            var res = jd["code"].ToString().ToUpper();
+            if (jd["code"].ToString().ToUpper() == "SUCCESS")
             {
-                _logger.Info($"创建任务{TaskInfo.reqCode}成功！");
+                _logger.Info($"创建任务{TaskInfo.robotTaskCode}成功！");
             }
             else
             {
-                _logger.Error($"创建任务{TaskInfo.reqCode}失败！失败信息：{jd["message"].ToString()}");
+                _logger.Error($"创建任务{TaskInfo.robotTaskCode}失败！失败信息：{jd["message"].ToString()}");
             }
             if (Server != null && Endclient != null)
             {
@@ -55,7 +57,7 @@ namespace Tiering
             }
             string str = await HttpRequest(_httpMethod + _masterSeverIP + _masterUrl + _urlCancelTask, taskInfo);
             JsonData jd = JsonMapper.ToObject(str);
-            if (jd["code"].ToString() == "0")
+            if (jd["code"].ToString().ToUpper() == "SUCCESS")
             {
                 _logger.Info($"取消任务{taskInfo.taskCode}成功！");
             }
@@ -77,7 +79,7 @@ namespace Tiering
             }
             string str = await HttpRequest(_httpMethod + _masterSeverIP + _masterUrl + _urlContinueTask, taskInfo);
             JsonData jd = JsonMapper.ToObject(str);
-            if (jd["code"].ToString() == "0")
+            if (jd["code"].ToString().ToUpper() == "SUCCESS")
             {
                 _logger.Info($"继续执行任务{taskInfo.taskCode}成功！");
             }
@@ -99,7 +101,7 @@ namespace Tiering
             }
             string str = await HttpRequest(_httpMethod + _masterSeverIP + _masterUrl + _urlGetAdress, mapInfo);
             JsonData jd = JsonMapper.ToObject(str);
-            if (jd["code"].ToString() == "0")
+            if (jd["code"].ToString().ToUpper() == "SUCCESS")
             {
                 _logger.Info($"获取地图任务{mapInfo.reqCode}成功！");
             }
@@ -121,7 +123,7 @@ namespace Tiering
             }
             string str = await HttpRequest(_httpMethod + _masterSeverIP + _masterUrl + _urlQueryTaskStatus, taskInfo);
             JsonData jd = JsonMapper.ToObject(str);
-            if (jd["code"].ToString() == "0")
+            if (jd["code"].ToString().ToUpper() == "SUCCESS")
             {
                 _logger.Info($"获取任务数据{taskInfo.taskCode}成功！");
             }
@@ -143,7 +145,7 @@ namespace Tiering
             }
             string str = await HttpRequest(_httpMethod + _masterSeverIP + _masterUrl + _urlGetAgvStatus, taskInfo);
             JsonData jd = JsonMapper.ToObject(str);
-            if (jd["code"].ToString() != "0")
+            if (jd["code"].ToString().ToUpper() == "SUCCESS")
             {
                 _logger.Info("获取小车状态数据失败");
             }
@@ -161,6 +163,12 @@ namespace Tiering
             {
                 try
                 {
+                    ServicePointManager.SecurityProtocol = SecurityProtocolType.Ssl3 | SecurityProtocolType.Tls | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls12;
+                    ServicePointManager.ServerCertificateValidationCallback = (sender, certificate, chain, sslPolicyErrors) => true;
+                    // 设置请求头信息
+                    client.DefaultRequestHeaders.Add("X-lr-request-id", Guid.NewGuid().ToString("N"));
+                    //client.DefaultRequestHeaders.Add("X-lr-version", "4.3");
+
                     var response = await client.PostAsync(URL, data);
                     var result = await response.Content.ReadAsStringAsync();
 
@@ -180,13 +188,13 @@ namespace Tiering
         private static void GetUrlConfig()
         {
             //获取url配置
-            _urlCreatTask = "/genAgvSchedulingTask";
-            _urlContinueTask = "/continueTask";
+            _urlCreatTask = "/task/submit";
+            _urlContinueTask = "/task/extend/continue";
             _urlCancelTask = "/cencelTask";
             _urlGetAdress = "/syncMapDatas";
-            _httpMethod = "http://";
-            _masterSeverIP = "10.60.209.64:80";
-            _masterUrl = "/cms/services/rest/hikRpcService";
+            _httpMethod = "https://";
+            _masterSeverIP = "10.60.209.74:443";
+            _masterUrl = "/rcs/rtas/api/robot/controller";
             _urlQueryTaskStatus = "/queryTaskStatus";
             _urlGetAgvStatus = "/queryAgvStatus";
             //QueryAgvStatus

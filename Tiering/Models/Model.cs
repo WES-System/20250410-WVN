@@ -21,28 +21,52 @@ namespace Models
             get { return "-1"; }
         }
     }
-    public class CreatTaskInfo : TaskBaseInfo
+
+    [Serializable]
+    public class CreatTaskInfo
     {
-        public string taskTyp { get; set; }
-        //  public PositionCodePath[] positionCodePath { get; set; }  
-        public string[] userCallCodePath { get; set; }
-        public string podCode { get; set; }//货架编号
-        public string PositionCodePathToString()
-        {
-            string Res = null;
-            for (int i = 0; i < userCallCodePath.Length; i++)
-            {
-                Res += userCallCodePath[i]+ ',';
-            }
-            return Res.Substring(0, Res.Length);
-        }
+        /// <summary>
+        /// 任务编号
+        /// </summary>
+        public string robotTaskCode { get; set; }
+
+        /// <summary>
+        /// 任务类型
+        /// </summary>
+        public string taskType { get; set; }
+        
+        /// <summary>
+        /// 任务地点
+        /// </summary>
+        public List<TaskLocation> targetRoute { get; set; }
     }
+
+    [Serializable]
+    public class TaskLocation
+    {
+        /// <summary>
+        /// 目标路径序列0
+        /// </summary>
+        public int seq { get; set; }
+        /// <summary>
+        /// 目标类型
+        /// </summary>
+        public string type { get; set; }
+        /// <summary>
+        /// 与type对应的目标编号
+        /// </summary>
+        public string code { get; set; }
+    }
+
+
     public class DataFromClient
     {
         public string message { get; set; }
         public TaskBaseInfo taskInfo { set; get; }
         public MapInfo mapInfo { get; set; }
     }
+
+
     public class DataFromSever
     {
         public string code { get; set; }
