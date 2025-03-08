@@ -417,7 +417,7 @@ namespace Tiering
                         List<TaskLocation> pushCode11 = new List<TaskLocation>
                         {
                             new TaskLocation { seq = 0, type = Global.TYPE, code = start1 },
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = end1 }
+                            new TaskLocation { seq = 1, type = Global.TYPE, code = end1 }
                         };
                         statecode = kstart1;
                         CreateTask(start1 + "AU1", model, pushCode11, 1, "567");
@@ -434,7 +434,7 @@ namespace Tiering
                         List<TaskLocation> pushCode12 = new List<TaskLocation>
                         {
                             new TaskLocation { seq = 0, type = Global.TYPE, code = start1 },
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = end2 }
+                            new TaskLocation { seq = 1, type = Global.TYPE, code = end2 }
                         };
                         CreateTask(start1 + "AU1", model, pushCode12, 1, "8");
                         statecode = kstart2;
@@ -451,7 +451,7 @@ namespace Tiering
                         List<TaskLocation> pushCode = new List<TaskLocation>
                         {
                             new TaskLocation { seq = 0, type = Global.TYPE, code = start1 },
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = end3 }
+                            new TaskLocation { seq = 1, type = Global.TYPE, code = end3 }
                         };
                         CreateTask(start1 + "AU1", model, pushCode, 1, "9");
                         statecode = kstart3;
@@ -468,7 +468,7 @@ namespace Tiering
                         List<TaskLocation> pushCode21 = new List<TaskLocation>
                         {
                             new TaskLocation { seq = 0, type = Global.TYPE, code = start2 },
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = end1 }
+                            new TaskLocation { seq = 1, type = Global.TYPE, code = end1 }
                         };
                         CreateTask(start2 + "AU2", model, pushCode21, 2, "567");
                         statecode = kstart1;
@@ -485,7 +485,7 @@ namespace Tiering
                         List<TaskLocation> pushCode22 = new List<TaskLocation>
                         {
                             new TaskLocation { seq = 0, type = Global.TYPE, code = start2 },
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = end2 }
+                            new TaskLocation { seq = 1, type = Global.TYPE, code = end2 }
                         };
 
                         CreateTask(start1 + "AU2", model, pushCode22, 2, "8");
@@ -503,7 +503,7 @@ namespace Tiering
                         List<TaskLocation> pushCode23 = new List<TaskLocation>
                         {
                             new TaskLocation { seq = 0, type = Global.TYPE, code = start2 },
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = end3 }
+                            new TaskLocation { seq = 1, type = Global.TYPE, code = end3 }
                         };
                         CreateTask(start1 + "AU2", model, pushCode23, 2, "9");
                         statecode = kstart3;
@@ -520,7 +520,7 @@ namespace Tiering
                         List<TaskLocation> pushCode25 = new List<TaskLocation>
                         {
                             new TaskLocation { seq = 0, type = Global.TYPE, code = start2 },
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = end1 }
+                            new TaskLocation { seq = 1, type = Global.TYPE, code = end1 }
                         };
                         CreateTask(start1 + "AU2", model, pushCode25, 2, "9");
                         statecode = kstart3;
@@ -543,7 +543,7 @@ namespace Tiering
                         List<TaskLocation> pushCode30 = new List<TaskLocation>
                         {
                             new TaskLocation { seq = 0, type = Global.TYPE, code = start3 },
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = endOOB }
+                            new TaskLocation { seq = 1, type = Global.TYPE, code = endOOB }
                         };
                         CreateTask(start1 + "AU2", "C01", pushCode30, 3, "OOB");
                         statecode = kstart3;
@@ -571,7 +571,7 @@ namespace Tiering
                         List<TaskLocation> pushCode31 = new List<TaskLocation>
                         {
                             new TaskLocation { seq = 0, type = Global.TYPE, code = start1 },
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = endOOB }
+                            new TaskLocation { seq = 1, type = Global.TYPE, code = endOOB }
                         };
                         CreateTask(start1 + "AU2", "C01", pushCode31, 1, "OOB");
                         statecode = kstart1;
@@ -588,7 +588,7 @@ namespace Tiering
                         List<TaskLocation> pushCode311 = new List<TaskLocation>
                         {
                             new TaskLocation { seq = 0, type = Global.TYPE, code = start3 },
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = end1 }
+                            new TaskLocation { seq = 1, type = Global.TYPE, code = end1 }
                         };
                         CreateTask(start1 + "AU2", model, pushCode311, 3, "567");
                         statecode = kstart1;
@@ -610,7 +610,7 @@ namespace Tiering
                         List<TaskLocation> pushCode41 = new List<TaskLocation>
                         {
                             new TaskLocation { seq = 0, type = Global.TYPE, code = start4 },
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = end1 }
+                            new TaskLocation { seq = 1, type = Global.TYPE, code = end1 }
                         };
                         CreateTask(start1 + "AU4", model, pushCode41, 4, "567");
                         statecode = kstart1;
@@ -627,7 +627,7 @@ namespace Tiering
                         List<TaskLocation> pushCode42 = new List<TaskLocation>
                         {
                             new TaskLocation { seq = 0, type = Global.TYPE, code = start4 },
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = end2 }
+                            new TaskLocation { seq = 1, type = Global.TYPE, code = end2 }
                         };
                         CreateTask(start1 + "AU4", model, pushCode42, 4, "8");
                         statecode = kstart2;
@@ -644,7 +644,7 @@ namespace Tiering
                         List<TaskLocation> pushCode43 = new List<TaskLocation>
                         {
                             new TaskLocation { seq = 0, type = Global.TYPE, code = start4 },
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = end3 }
+                            new TaskLocation { seq = 1, type = Global.TYPE, code = end3 }
                         };
                         CreateTask(start1 + "AU4", model, pushCode43, 4, "9");
                         statecode = kstart3;
@@ -661,7 +661,7 @@ namespace Tiering
                         List<TaskLocation> pushCode45 = new List<TaskLocation>
                         {
                             new TaskLocation { seq = 0, type = Global.TYPE, code = start4 },
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = endOOB }
+                            new TaskLocation { seq = 1, type = Global.TYPE, code = endOOB }
                         };
                         CreateTask(start4 + "AU2", "C01", pushCode45, 4, "OOB");
                         statecode = kstart3;
@@ -678,7 +678,7 @@ namespace Tiering
                         List<TaskLocation> pushCode51 = new List<TaskLocation>
                         {
                             new TaskLocation { seq = 0, type = Global.TYPE, code = start5 },
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = end1 }
+                            new TaskLocation { seq = 1, type = Global.TYPE, code = end1 }
                         };
                         CreateTask(start1 + "AU5", model, pushCode51, 5, "567");
                         statecode = kstart1;
@@ -695,7 +695,7 @@ namespace Tiering
                         List<TaskLocation> pushCode52 = new List<TaskLocation>
                         {
                             new TaskLocation { seq = 0, type = Global.TYPE, code = start5 },
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = end2 }
+                            new TaskLocation { seq = 1, type = Global.TYPE, code = end2 }
                         };
                         CreateTask(start1 + "AU5", model, pushCode52, 5, "8");
                         statecode = kstart2;
@@ -712,7 +712,7 @@ namespace Tiering
                         List<TaskLocation> pushCode53 = new List<TaskLocation>
                         {
                             new TaskLocation { seq = 0, type = Global.TYPE, code = start5 },
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = end3 }
+                            new TaskLocation { seq = 1, type = Global.TYPE, code = end3 }
                         };
                         CreateTask(start1 + "AU5", model, pushCode53, 5, "9");
                         statecode = kstart3;
@@ -729,7 +729,7 @@ namespace Tiering
                         List<TaskLocation> pushCode55 = new List<TaskLocation>
                         {
                             new TaskLocation { seq = 0, type = Global.TYPE, code = start5 },
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = endOOB }
+                            new TaskLocation { seq = 1, type = Global.TYPE, code = endOOB }
                         };
                         CreateTask(start1 + "AU2", "C01", pushCode55, 5, "OOB");
                         statecode = kstart4;
@@ -756,7 +756,7 @@ namespace Tiering
                             List<TaskLocation> code1 = new List<TaskLocation>
                             {
                                 new TaskLocation { seq = 0, type = Global.TYPE, code = kstart1 },
-                                new TaskLocation { seq = 0, type = Global.TYPE, code = start1 }
+                                new TaskLocation { seq = 1, type = Global.TYPE, code = start1 }
                             };
 
                             CreateTask(start1 + "1GO", model2, code1, 1, statecode);
@@ -784,7 +784,7 @@ namespace Tiering
                             List<TaskLocation> code2 = new List<TaskLocation>
                             {
                                 new TaskLocation { seq = 0, type = Global.TYPE, code = kstart1 },
-                                new TaskLocation { seq = 0, type = Global.TYPE, code = start2 }
+                                new TaskLocation { seq = 1, type = Global.TYPE, code = start2 }
                             };
                             CreateTask(start1 + "2GO", model2, code2, 1, statecode);
                             _mServer1.SendString("Go #2 OK", _robotClient.mSocket);
@@ -811,7 +811,7 @@ namespace Tiering
                             List<TaskLocation> code3 = new List<TaskLocation>
                             {
                                 new TaskLocation { seq = 0, type = Global.TYPE, code = kstart1 },
-                                new TaskLocation { seq = 0, type = Global.TYPE, code = start3 }
+                                new TaskLocation { seq = 1, type = Global.TYPE, code = start3 }
                             };
                             CreateTask(start1 + "3GO", model2, code3, 1, statecode);
                             _mServer1.SendString("Go #3 OK", _robotClient.mSocket);
@@ -838,7 +838,7 @@ namespace Tiering
                             List<TaskLocation> code4 = new List<TaskLocation>
                             {
                                 new TaskLocation { seq = 0, type = Global.TYPE, code = kstart1 },
-                                new TaskLocation { seq = 0, type = Global.TYPE, code = start4 }
+                                new TaskLocation { seq = 1, type = Global.TYPE, code = start4 }
                             };
                             CreateTask(start1 + "4GO", model2, code4, 1, statecode);
                             _mServer1.SendString("Go #4 OK", _robotClient.mSocket);
@@ -867,7 +867,7 @@ namespace Tiering
                             List<TaskLocation> code5 = new List<TaskLocation>
                             {
                                 new TaskLocation { seq = 0, type = Global.TYPE, code = kstart1 },
-                                new TaskLocation { seq = 0, type = Global.TYPE, code = start5 }
+                                new TaskLocation { seq = 1, type = Global.TYPE, code = start5 }
                             };
                             CreateTask(start1 + "5GO", model2, code5, 1, statecode);
                             _mServer1.SendString("Go #5 OK", _robotClient.mSocket);
@@ -1545,7 +1545,7 @@ namespace Tiering
                         List<TaskLocation> usercode = new List<TaskLocation>
                         {
                             new TaskLocation { seq = 0, type = Global.TYPE, code = start1 },
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = endOOB }
+                            new TaskLocation { seq = 1, type = Global.TYPE, code = endOOB }
                         };
                         CreateTask(start1 + "SD1", AA6, usercode, 1, "x");
                         A_logger.Error("手动发1号车，OOB机台");
@@ -1560,7 +1560,7 @@ namespace Tiering
                         List<TaskLocation> usercode2 = new List<TaskLocation>
                         {
                             new TaskLocation { seq = 0, type = Global.TYPE, code = start1 },
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = end1 }
+                            new TaskLocation { seq = 1, type = Global.TYPE, code = end1 }
                         };
                         CreateTask(start1 + "SD1", AA6, usercode2, 1, "x");
                         A_logger.Error("手动发1号车，入库机台");
@@ -1587,7 +1587,7 @@ namespace Tiering
                     List<TaskLocation> pushCode = new List<TaskLocation>
                         {
                             new TaskLocation { seq = 0, type = Global.TYPE, code = start2 },
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = end1 }
+                            new TaskLocation { seq = 1, type = Global.TYPE, code = end1 }
                         };
                     CreateTask(start1 + "SD2", AA6, pushCode, 2, "x");
 
@@ -1603,7 +1603,7 @@ namespace Tiering
                     List<TaskLocation> pushCode = new List<TaskLocation>
                         {
                             new TaskLocation { seq = 0, type = Global.TYPE, code = start2 },
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = endOOB }
+                            new TaskLocation { seq = 1, type = Global.TYPE, code = endOOB }
                         };
                     CreateTask(start1 + "SD2", AA6, pushCode, 2, "x");
                     A_logger.Error("手动发2号车，OOB机台");
@@ -1634,7 +1634,7 @@ namespace Tiering
                     List<TaskLocation> pushCode32 = new List<TaskLocation>
                         {
                             new TaskLocation { seq = 0, type = Global.TYPE, code = start3 },
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = endOOB }
+                            new TaskLocation { seq = 1, type = Global.TYPE, code = endOOB }
                         };
                     CreateTask(start3 + "SD3", AA6, pushCode32, 3, "OOB");
                     statecode = kstart3;
@@ -1651,7 +1651,7 @@ namespace Tiering
                     List<TaskLocation> pushCode = new List<TaskLocation>
                         {
                             new TaskLocation { seq = 0, type = Global.TYPE, code = start3 },
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = end1 }
+                            new TaskLocation { seq = 1, type = Global.TYPE, code = end1 }
                         };
                     CreateTask(start3 + "SD3", AA6, pushCode, 3, "x");
                     A_logger.Error("手动发3号车，入库机台");
@@ -1679,7 +1679,7 @@ namespace Tiering
                 List<TaskLocation> backCode = new List<TaskLocation>
                         {
                             new TaskLocation { seq = 0, type = Global.TYPE, code = kstart3 },
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = start3 }
+                            new TaskLocation { seq = 1, type = Global.TYPE, code = start3 }
                         };
                 CreateTask(start1 + "SB2", AA7, backCode, 3, "x");
                 A_logger.Error($"手动补3号货架");
@@ -1706,7 +1706,7 @@ namespace Tiering
                     List<TaskLocation> pushCode = new List<TaskLocation>
                         {
                             new TaskLocation { seq = 0, type = Global.TYPE, code = start4 },
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = end1 }
+                            new TaskLocation { seq = 1, type = Global.TYPE, code = end1 }
                         };
                     CreateTask(start1 + "SD4", AA6, pushCode, 4, "x");
                     A_logger.Error("手动发4号车，入库机台");
@@ -1721,7 +1721,7 @@ namespace Tiering
                     List<TaskLocation> pushCode = new List<TaskLocation>
                         {
                             new TaskLocation { seq = 0, type = Global.TYPE, code = start4 },
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = endOOB }
+                            new TaskLocation { seq = 1, type = Global.TYPE, code = endOOB }
                         };
                     CreateTask(start1 + "SD4", AA6, pushCode, 4, "x");
                     A_logger.Error("手动发4号车，OOB机台");
@@ -1749,7 +1749,7 @@ namespace Tiering
                     List<TaskLocation> pushCode = new List<TaskLocation>
                         {
                             new TaskLocation { seq = 0, type = Global.TYPE, code = start5 },
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = end1 }
+                            new TaskLocation { seq = 1, type = Global.TYPE, code = end1 }
                         };
                     CreateTask(start1 + "SD5", AA6, pushCode, 5, "x");
                     A_logger.Error("手动发5号车");
@@ -1764,7 +1764,7 @@ namespace Tiering
                     List<TaskLocation> pushCode = new List<TaskLocation>
                         {
                             new TaskLocation { seq = 0, type = Global.TYPE, code = start5 },
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = endOOB }
+                            new TaskLocation { seq = 1, type = Global.TYPE, code = endOOB }
                         };
                     CreateTask(start1 + "SD5", AA6, pushCode, 5, "x");
                     A_logger.Error("手动发5号车，OOB机台");
@@ -2142,7 +2142,7 @@ namespace Tiering
                 List<TaskLocation> backCode = new List<TaskLocation>
                         {
                             new TaskLocation { seq = 0, type = Global.TYPE, code = kstart1 },
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = start1 }
+                            new TaskLocation { seq = 1, type = Global.TYPE, code = start1 }
                         };
                 //backCode[0] = kstart1;
                 CreateTask(start1 + "SB1", AA7, backCode, 1, "x");
@@ -2172,7 +2172,7 @@ namespace Tiering
                 List<TaskLocation> backCode = new List<TaskLocation>
                         {
                             new TaskLocation { seq = 0, type = Global.TYPE, code = kstart1 },
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = start2 }
+                            new TaskLocation { seq = 1, type = Global.TYPE, code = start2 }
                         };
                 CreateTask(start1 + "SD2", AA7, backCode, 2, "x");
                 A_logger.Error($"手动补2号货架");
@@ -2199,7 +2199,7 @@ namespace Tiering
                 List<TaskLocation> backCode = new List<TaskLocation>
                         {
                             new TaskLocation { seq = 0, type = Global.TYPE, code = kstart1 },
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = start3 }
+                            new TaskLocation { seq = 1, type = Global.TYPE, code = start3 }
                         };
                 CreateTask(start1 + "SB3", AA7, backCode, 3, "x");
                 A_logger.Error($"手动补3号货架");
@@ -2230,7 +2230,7 @@ namespace Tiering
                 List<TaskLocation> backCode = new List<TaskLocation>
                         {
                             new TaskLocation { seq = 0, type = Global.TYPE, code = kstart1 },
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = start4 }
+                            new TaskLocation { seq = 1, type = Global.TYPE, code = start4 }
                         };
                 CreateTask(start1 + "SB4", AA7, backCode, 4, "x");
                 A_logger.Error($"手动补4号货架");
@@ -2261,7 +2261,7 @@ namespace Tiering
                 List<TaskLocation> backCode = new List<TaskLocation>
                         {
                             new TaskLocation { seq = 0, type = Global.TYPE, code = kstart1 },
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = start5 }
+                            new TaskLocation { seq = 1, type = Global.TYPE, code = start5 }
                         };
                 CreateTask(start1 + "SB5", AA7, backCode, 5, "x");
                 A_logger.Error($"手动补5号货架");
