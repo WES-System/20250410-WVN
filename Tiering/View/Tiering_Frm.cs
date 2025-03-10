@@ -86,8 +86,8 @@ namespace Tiering
         public static string model = "null";                      //任务模板1    自动发车
         public static string model2 = "null";                      //任务模板2   自动补货架
 
-        public static string AA6 = "AA6";         //手动发车前缀        手动发车
-        public static string AA7 = "AA7";         //手动补空货架前缀    手动补货架
+        public static string AA6 = "E01CPRK";         //手动发车前缀        手动发车
+        public static string AA7 = "E01CPRK1";         //手动补空货架前缀    手动补货架
         public static string C01 = "C01";         //OOB发车前缀
 
 
@@ -284,7 +284,7 @@ namespace Tiering
             AA7 = IniHelper.INIGetStringValue(Global.gApplicationDirectory, Global.AGV, "TaskType2", "AA7");
             Global.TYPE = IniHelper.INIGetStringValue(Global.gApplicationDirectory, Global.AGV, "TYPE", "SITE");
             Global.ThreadTime = int.Parse(IniHelper.INIGetStringValue(Global.gApplicationDirectory, Global.Section, "RunTime", "1000"));
-            buttontxtchange();
+            //buttontxtchange();
             try
             {
                 connect_modbus();
@@ -304,28 +304,28 @@ namespace Tiering
 
         private void buttontxtchange()
         {
-            if (txtvalue == "1")
-            {
-                button1.Text = "1号oob";
-                button3.Text = "3号oob";
-                button18.Text = "入库机台优先";
-                button18.BackColor = Color.Green;
-                button2.Text = "2号发车";
-                button4.Text = "4号发车";
-                button5.Text = "5号发车";
-            }
-            else if (txtvalue == "5")
-            {
-                button1.Text = "1号发车";
-                button3.Text = "3号发车";
+            //if (txtvalue == "1")
+            //{
+            //    button1.Text = "1号oob";
+            //    button3.Text = "3号oob";
+            //    button18.Text = "入库机台优先";
+            //    button18.BackColor = Color.Green;
+            //    button2.Text = "2号发车";
+            //    button4.Text = "4号发车";
+            //    button5.Text = "5号发车";
+            //}
+            //else if (txtvalue == "5")
+            //{
+            //    button1.Text = "1号发车";
+            //    button3.Text = "3号发车";
 
-                button18.Text = "oob机台优先";
+            //    button18.Text = "oob机台优先";
 
-                button18.BackColor = Color.GreenYellow;
-                button2.Text = "2号oob";
-                button4.Text = "4号oob";
-                button5.Text = "5号oob";
-            }
+            //    button18.BackColor = Color.GreenYellow;
+            //    button2.Text = "2号oob";
+            //    button4.Text = "4号oob";
+            //    button5.Text = "5号oob";
+            //}
         }
 
         /// <summary>
@@ -545,7 +545,7 @@ namespace Tiering
                             new TaskLocation { seq = 0, type = Global.TYPE, code = start3 },
                             new TaskLocation { seq = 1, type = Global.TYPE, code = endOOB }
                         };
-                        CreateTask(start1 + "AU2", "C01", pushCode30, 3, "OOB");
+                        CreateTask(start1 + "AU3", "C01", pushCode30, 3, "OOB");
                         statecode = kstart3;
                         _mServer1.SendString("Go #3 OK", _robotClient.mSocket);
 
@@ -570,35 +570,42 @@ namespace Tiering
                         //};
                         List<TaskLocation> pushCode31 = new List<TaskLocation>
                         {
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = start1 },
-                            new TaskLocation { seq = 1, type = Global.TYPE, code = endOOB }
+                            new TaskLocation { seq = 0, type = Global.TYPE, code = start3 },
+                            new TaskLocation { seq = 1, type = Global.TYPE, code = end1 }
                         };
-                        CreateTask(start1 + "AU2", "C01", pushCode31, 1, "OOB");
+                        CreateTask(start2 + "AU3", model, pushCode31, 3, "567");
                         statecode = kstart1;
                         _mServer1.SendString("Go #3 OK", _robotClient.mSocket);
                         A_logger.Error("自动拉走OOB货架");
 
                         break;
-                    case "311":
+                    case "32":
                         //string[] pushCode311 = new string[]
                         //{
                         //    start3,
                         //    end1,
                         //};
-                        List<TaskLocation> pushCode311 = new List<TaskLocation>
+                        List<TaskLocation> pushCode32 = new List<TaskLocation>
                         {
                             new TaskLocation { seq = 0, type = Global.TYPE, code = start3 },
-                            new TaskLocation { seq = 1, type = Global.TYPE, code = end1 }
+                            new TaskLocation { seq = 1, type = Global.TYPE, code = end2 }
                         };
-                        CreateTask(start1 + "AU2", model, pushCode311, 3, "567");
+                        CreateTask(start1 + "AU3", model, pushCode32, 3, "8");
                         statecode = kstart1;
-                        _mServer1.SendString("Go #2 OK", _robotClient.mSocket);
+                        _mServer1.SendString("Go #3 OK", _robotClient.mSocket);
                         A_logger.Error($"自动发2号车");
 
                         break;
                     case "33":
-
-                        A_logger.Error("请呼叫人工拉走OOB货架");
+                        List<TaskLocation> pushCode33 = new List<TaskLocation>
+                        {
+                            new TaskLocation { seq = 0, type = Global.TYPE, code = start3 },
+                            new TaskLocation { seq = 1, type = Global.TYPE, code = end3 }
+                        };
+                        CreateTask(start1 + "AU3", model, pushCode33, 3, "9");
+                        statecode = kstart3;
+                        _mServer1.SendString("Go #3 OK", _robotClient.mSocket);
+                        A_logger.Error($"自动发3号车");
                         break;
 
                     case "41":
@@ -658,15 +665,15 @@ namespace Tiering
                         //    start4,
                         //    endOOB,
                         //};
-                        List<TaskLocation> pushCode45 = new List<TaskLocation>
-                        {
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = start4 },
-                            new TaskLocation { seq = 1, type = Global.TYPE, code = endOOB }
-                        };
-                        CreateTask(start4 + "AU2", "C01", pushCode45, 4, "OOB");
-                        statecode = kstart3;
-                        _mServer1.SendString("Go #4 OK", _robotClient.mSocket);
-                        A_logger.Error($"自动发4号车");
+                        //List<TaskLocation> pushCode45 = new List<TaskLocation>
+                        //{
+                        //    new TaskLocation { seq = 0, type = Global.TYPE, code = start4 },
+                        //    new TaskLocation { seq = 1, type = Global.TYPE, code = endOOB }
+                        //};
+                        //CreateTask(start4 + "AU2", "C01", pushCode45, 4, "OOB");
+                        //statecode = kstart3;
+                        //_mServer1.SendString("Go #4 OK", _robotClient.mSocket);
+                        //A_logger.Error($"自动发4号车");
 
                         break;
                     case "51":
@@ -726,15 +733,15 @@ namespace Tiering
                         //    start5,
                         //    endOOB,
                         //};
-                        List<TaskLocation> pushCode55 = new List<TaskLocation>
-                        {
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = start5 },
-                            new TaskLocation { seq = 1, type = Global.TYPE, code = endOOB }
-                        };
-                        CreateTask(start1 + "AU2", "C01", pushCode55, 5, "OOB");
-                        statecode = kstart4;
-                        _mServer1.SendString("Go #5 OK", _robotClient.mSocket);
-                        A_logger.Error($"自动发5号车");
+                        //List<TaskLocation> pushCode55 = new List<TaskLocation>
+                        //{
+                        //    new TaskLocation { seq = 0, type = Global.TYPE, code = start5 },
+                        //    new TaskLocation { seq = 1, type = Global.TYPE, code = endOOB }
+                        //};
+                        //CreateTask(start1 + "AU2", "C01", pushCode55, 5, "OOB");
+                        //statecode = kstart4;
+                        //_mServer1.SendString("Go #5 OK", _robotClient.mSocket);
+                        //A_logger.Error($"自动发5号车");
 
                         break;
                     #endregion
@@ -1384,12 +1391,12 @@ namespace Tiering
                 else
                 {
                     A_logger.Info($"{mInfo.robotTaskCode}创建任务成功");
-                    A_logger.Info($"成功{node1}号发车，发车架位为{node2}，发车tType为{tType}，usercode为{usercode[0].ToString()}、{usercode[1].ToString()}");
+                    A_logger.Info($"成功{node1}号发车，发车架位为{node2}，发车tType为{tType}，usercode为{usercode[0].code.ToString()}、{usercode[1].code.ToString()}");
                 }
             }
             else
             {
-                A_logger.Info($"模拟{node1}号发车，发车架位为{node2}，发车tType为{tType}，usercode为{usercode[0].ToString()}、{usercode[1].ToString()}");
+                A_logger.Info($"模拟{node1}号发车，发车架位为{node2}，发车tType为{tType}，usercode为{usercode[0].code.ToString()}、{usercode[1].code.ToString()}");
             }
         }
         private static async void ContinueTask(string taskCode)
@@ -1591,7 +1598,7 @@ namespace Tiering
                         };
                     CreateTask(start1 + "SD2", AA6, pushCode, 2, "x");
 
-                    A_logger.Error("手动发2号车，入库机台");
+                    A_logger.Error("手动发2号车，OOB机台");
                 }
                 else
                 {
@@ -1603,10 +1610,10 @@ namespace Tiering
                     List<TaskLocation> pushCode = new List<TaskLocation>
                         {
                             new TaskLocation { seq = 0, type = Global.TYPE, code = start2 },
-                            new TaskLocation { seq = 1, type = Global.TYPE, code = endOOB }
+                            new TaskLocation { seq = 1, type = Global.TYPE, code = end1 }
                         };
                     CreateTask(start1 + "SD2", AA6, pushCode, 2, "x");
-                    A_logger.Error("手动发2号车，OOB机台");
+                    A_logger.Error("手动发2号车，入库机台");
                 }
 
             }
@@ -1706,10 +1713,10 @@ namespace Tiering
                     List<TaskLocation> pushCode = new List<TaskLocation>
                         {
                             new TaskLocation { seq = 0, type = Global.TYPE, code = start4 },
-                            new TaskLocation { seq = 1, type = Global.TYPE, code = end1 }
+                            new TaskLocation { seq = 1, type = Global.TYPE, code = endOOB }
                         };
                     CreateTask(start1 + "SD4", AA6, pushCode, 4, "x");
-                    A_logger.Error("手动发4号车，入库机台");
+                    A_logger.Error("手动发4号车，OOB机台");
                 }
                 else
                 {
@@ -1721,10 +1728,10 @@ namespace Tiering
                     List<TaskLocation> pushCode = new List<TaskLocation>
                         {
                             new TaskLocation { seq = 0, type = Global.TYPE, code = start4 },
-                            new TaskLocation { seq = 1, type = Global.TYPE, code = endOOB }
+                            new TaskLocation { seq = 1, type = Global.TYPE, code = end1 }
                         };
                     CreateTask(start1 + "SD4", AA6, pushCode, 4, "x");
-                    A_logger.Error("手动发4号车，OOB机台");
+                    A_logger.Error("手动发4号车，入库机台");
                 }
             }
             else if (result == DialogResult.No)
@@ -1752,7 +1759,7 @@ namespace Tiering
                             new TaskLocation { seq = 1, type = Global.TYPE, code = end1 }
                         };
                     CreateTask(start1 + "SD5", AA6, pushCode, 5, "x");
-                    A_logger.Error("手动发5号车");
+                    A_logger.Error("手动发5号车，OOB机台");
                 }
                 else
                 {
@@ -1764,10 +1771,10 @@ namespace Tiering
                     List<TaskLocation> pushCode = new List<TaskLocation>
                         {
                             new TaskLocation { seq = 0, type = Global.TYPE, code = start5 },
-                            new TaskLocation { seq = 1, type = Global.TYPE, code = endOOB }
+                            new TaskLocation { seq = 1, type = Global.TYPE, code = end1 }
                         };
                     CreateTask(start1 + "SD5", AA6, pushCode, 5, "x");
-                    A_logger.Error("手动发5号车，OOB机台");
+                    A_logger.Error("手动发5号车,入库机台");
                 }
 
             }
@@ -2398,7 +2405,7 @@ namespace Tiering
                     button18.BackColor = Color.GreenYellow;
                     txtvalue = "5";         //发送手臂寄存器值，1表示靠前的3个位置
                     list[0].Txtvalue = txtvalue;                  //发送手臂寄存器值，1表示靠前的3个位置
-                    buttontxtchange();
+                    //buttontxtchange();
                     writeXML(list);         //保存到配置文件
                 }
                 else
@@ -2409,7 +2416,7 @@ namespace Tiering
                         button18.BackColor = Color.Green;
                         txtvalue = "1";         //发送手臂寄存器值，1表示靠前的3个位置
                         list[0].Txtvalue = txtvalue;
-                        buttontxtchange();                  //发送手臂寄存器值，1表示靠前的3个位置
+                        //buttontxtchange();                  //发送手臂寄存器值，1表示靠前的3个位置
                         writeXML(list);         ////保存到配置文件
                     }
                 }
@@ -2448,6 +2455,30 @@ namespace Tiering
             }
             notifyIcon1?.Dispose();
             Process.GetCurrentProcess().Kill();
+        }
+
+        private void button7_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                Login_Form login_Form = new Login_Form();
+                if (login_Form.ShowDialog()==DialogResult.OK)
+                {
+                    busTcpClient.ConnectServer();
+                    OperateResult operateResult = busTcpClient.WriteOneRegister("240", 1);
+                    ReadModbusDataResult(operateResult.IsSuccess, "240", 1);
+                    A_logger.Info("OOB计数数据清空");
+                }
+                else
+                {
+                    MessageBox.Show("密码错误");
+                }
+                
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
     }
 

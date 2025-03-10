@@ -81,6 +81,7 @@
             this.backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
             this.button6 = new System.Windows.Forms.Button();
             this.lab_ShowError = new System.Windows.Forms.Label();
+            this.button7 = new System.Windows.Forms.Button();
             this.groupBox1.SuspendLayout();
             this.groupBox3.SuspendLayout();
             this.groupBox4.SuspendLayout();
@@ -120,6 +121,7 @@
             // groupBox1
             // 
             this.groupBox1.BackColor = System.Drawing.Color.Transparent;
+            this.groupBox1.Controls.Add(this.button7);
             this.groupBox1.Controls.Add(this.button17);
             this.groupBox1.Controls.Add(this.button3);
             this.groupBox1.Controls.Add(this.button5);
@@ -146,6 +148,7 @@
             // 
             // button17
             // 
+            this.button17.Enabled = false;
             this.button17.FlatAppearance.BorderSize = 0;
             this.button17.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button17.ForeColor = System.Drawing.Color.Black;
@@ -160,6 +163,7 @@
             // 
             // button3
             // 
+            this.button3.Enabled = false;
             this.button3.FlatAppearance.BorderSize = 0;
             this.button3.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button3.ForeColor = System.Drawing.Color.Black;
@@ -174,6 +178,7 @@
             // 
             // button5
             // 
+            this.button5.Enabled = false;
             this.button5.FlatAppearance.BorderSize = 0;
             this.button5.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button5.ForeColor = System.Drawing.Color.Black;
@@ -188,6 +193,7 @@
             // 
             // button4
             // 
+            this.button4.Enabled = false;
             this.button4.FlatAppearance.BorderSize = 0;
             this.button4.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button4.ForeColor = System.Drawing.Color.Black;
@@ -221,10 +227,10 @@
             this.help.FlatAppearance.BorderSize = 0;
             this.help.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.help.ForeColor = System.Drawing.Color.Black;
-            this.help.Location = new System.Drawing.Point(6, 304);
+            this.help.Location = new System.Drawing.Point(9, 356);
             this.help.Margin = new System.Windows.Forms.Padding(3, 1, 3, 1);
             this.help.Name = "help";
-            this.help.Size = new System.Drawing.Size(208, 41);
+            this.help.Size = new System.Drawing.Size(97, 41);
             this.help.TabIndex = 20;
             this.help.Text = "帮助";
             this.help.UseVisualStyleBackColor = false;
@@ -236,10 +242,10 @@
             this.clear.FlatAppearance.BorderSize = 0;
             this.clear.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.clear.ForeColor = System.Drawing.Color.White;
-            this.clear.Location = new System.Drawing.Point(6, 238);
+            this.clear.Location = new System.Drawing.Point(4, 289);
             this.clear.Margin = new System.Windows.Forms.Padding(3, 1, 3, 1);
             this.clear.Name = "clear";
-            this.clear.Size = new System.Drawing.Size(208, 56);
+            this.clear.Size = new System.Drawing.Size(211, 56);
             this.clear.TabIndex = 2;
             this.clear.Text = "清空数据";
             this.clear.UseVisualStyleBackColor = false;
@@ -247,6 +253,7 @@
             // 
             // btn5_BackDesk
             // 
+            this.btn5_BackDesk.Enabled = false;
             this.btn5_BackDesk.FlatAppearance.BorderSize = 0;
             this.btn5_BackDesk.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btn5_BackDesk.ForeColor = System.Drawing.Color.Black;
@@ -261,6 +268,7 @@
             // 
             // btn4_BackDesk
             // 
+            this.btn4_BackDesk.Enabled = false;
             this.btn4_BackDesk.FlatAppearance.BorderSize = 0;
             this.btn4_BackDesk.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btn4_BackDesk.ForeColor = System.Drawing.Color.Black;
@@ -308,10 +316,10 @@
             this.setting.FlatAppearance.BorderSize = 0;
             this.setting.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.setting.ForeColor = System.Drawing.Color.Black;
-            this.setting.Location = new System.Drawing.Point(6, 356);
+            this.setting.Location = new System.Drawing.Point(114, 356);
             this.setting.Margin = new System.Windows.Forms.Padding(3, 1, 3, 1);
             this.setting.Name = "setting";
-            this.setting.Size = new System.Drawing.Size(208, 41);
+            this.setting.Size = new System.Drawing.Size(100, 41);
             this.setting.TabIndex = 20;
             this.setting.Text = "设置";
             this.setting.UseVisualStyleBackColor = false;
@@ -480,8 +488,9 @@
             this.button18.Name = "button18";
             this.button18.Size = new System.Drawing.Size(150, 36);
             this.button18.TabIndex = 38;
-            this.button18.Text = "入库机台优先";
+            this.button18.Text = "入库机台优先FALSE";
             this.button18.UseVisualStyleBackColor = false;
+            this.button18.Visible = false;
             this.button18.Click += new System.EventHandler(this.button18_Click);
             // 
             // groupBox4
@@ -502,11 +511,11 @@
             this.listBox_Codes.ContextMenuStrip = this.contextMenuStrip1;
             this.listBox_Codes.Dock = System.Windows.Forms.DockStyle.Fill;
             this.listBox_Codes.FormattingEnabled = true;
-            this.listBox_Codes.ItemHeight = 20;
-            this.listBox_Codes.Location = new System.Drawing.Point(4, 24);
+            this.listBox_Codes.ItemHeight = 17;
+            this.listBox_Codes.Location = new System.Drawing.Point(4, 20);
             this.listBox_Codes.Margin = new System.Windows.Forms.Padding(4);
             this.listBox_Codes.Name = "listBox_Codes";
-            this.listBox_Codes.Size = new System.Drawing.Size(292, 146);
+            this.listBox_Codes.Size = new System.Drawing.Size(292, 150);
             this.listBox_Codes.TabIndex = 0;
             // 
             // contextMenuStrip1
@@ -515,12 +524,12 @@
             this.contextMenuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.删除所有条码ToolStripMenuItem});
             this.contextMenuStrip1.Name = "contextMenuStrip1";
-            this.contextMenuStrip1.Size = new System.Drawing.Size(169, 28);
+            this.contextMenuStrip1.Size = new System.Drawing.Size(147, 26);
             // 
             // 删除所有条码ToolStripMenuItem
             // 
             this.删除所有条码ToolStripMenuItem.Name = "删除所有条码ToolStripMenuItem";
-            this.删除所有条码ToolStripMenuItem.Size = new System.Drawing.Size(168, 24);
+            this.删除所有条码ToolStripMenuItem.Size = new System.Drawing.Size(146, 22);
             this.删除所有条码ToolStripMenuItem.Text = "删除所有条码";
             this.删除所有条码ToolStripMenuItem.Click += new System.EventHandler(this.删除所有条码ToolStripMenuItem_Click);
             // 
@@ -544,7 +553,7 @@
             this.label1.Location = new System.Drawing.Point(241, 43);
             this.label1.Margin = new System.Windows.Forms.Padding(1, 0, 1, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(80, 22);
+            this.label1.Size = new System.Drawing.Size(65, 18);
             this.label1.TabIndex = 34;
             this.label1.Text = "AGV状态";
             // 
@@ -555,7 +564,7 @@
             this.label2.Location = new System.Drawing.Point(241, 237);
             this.label2.Margin = new System.Windows.Forms.Padding(1, 0, 1, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(44, 22);
+            this.label2.Size = new System.Drawing.Size(36, 18);
             this.label2.TabIndex = 35;
             this.label2.Text = "日志";
             // 
@@ -577,11 +586,11 @@
             this.listBox_CommunicationStatus.Dock = System.Windows.Forms.DockStyle.Fill;
             this.listBox_CommunicationStatus.FormattingEnabled = true;
             this.listBox_CommunicationStatus.HorizontalScrollbar = true;
-            this.listBox_CommunicationStatus.ItemHeight = 20;
-            this.listBox_CommunicationStatus.Location = new System.Drawing.Point(4, 24);
+            this.listBox_CommunicationStatus.ItemHeight = 17;
+            this.listBox_CommunicationStatus.Location = new System.Drawing.Point(4, 20);
             this.listBox_CommunicationStatus.Margin = new System.Windows.Forms.Padding(4);
             this.listBox_CommunicationStatus.Name = "listBox_CommunicationStatus";
-            this.listBox_CommunicationStatus.Size = new System.Drawing.Size(212, 122);
+            this.listBox_CommunicationStatus.Size = new System.Drawing.Size(212, 126);
             this.listBox_CommunicationStatus.TabIndex = 0;
             // 
             // groupBox5
@@ -603,11 +612,11 @@
             this.listBox_OutBoxResult.Dock = System.Windows.Forms.DockStyle.Fill;
             this.listBox_OutBoxResult.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.listBox_OutBoxResult.FormattingEnabled = true;
-            this.listBox_OutBoxResult.ItemHeight = 17;
-            this.listBox_OutBoxResult.Location = new System.Drawing.Point(4, 24);
+            this.listBox_OutBoxResult.ItemHeight = 15;
+            this.listBox_OutBoxResult.Location = new System.Drawing.Point(4, 20);
             this.listBox_OutBoxResult.Margin = new System.Windows.Forms.Padding(4);
             this.listBox_OutBoxResult.Name = "listBox_OutBoxResult";
-            this.listBox_OutBoxResult.Size = new System.Drawing.Size(292, 140);
+            this.listBox_OutBoxResult.Size = new System.Drawing.Size(292, 144);
             this.listBox_OutBoxResult.TabIndex = 0;
             // 
             // contextMenuStrip2
@@ -616,12 +625,12 @@
             this.contextMenuStrip2.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.删除所有外箱结果ToolStripMenuItem});
             this.contextMenuStrip2.Name = "contextMenuStrip2";
-            this.contextMenuStrip2.Size = new System.Drawing.Size(199, 28);
+            this.contextMenuStrip2.Size = new System.Drawing.Size(171, 26);
             // 
             // 删除所有外箱结果ToolStripMenuItem
             // 
             this.删除所有外箱结果ToolStripMenuItem.Name = "删除所有外箱结果ToolStripMenuItem";
-            this.删除所有外箱结果ToolStripMenuItem.Size = new System.Drawing.Size(198, 24);
+            this.删除所有外箱结果ToolStripMenuItem.Size = new System.Drawing.Size(170, 22);
             this.删除所有外箱结果ToolStripMenuItem.Text = "删除所有外箱结果";
             this.删除所有外箱结果ToolStripMenuItem.Click += new System.EventHandler(this.删除所有外箱结果ToolStripMenuItem_Click);
             // 
@@ -662,12 +671,12 @@
             this.contextMenuStrip3.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.退出系统ToolStripMenuItem});
             this.contextMenuStrip3.Name = "contextMenuStrip3";
-            this.contextMenuStrip3.Size = new System.Drawing.Size(139, 28);
+            this.contextMenuStrip3.Size = new System.Drawing.Size(123, 26);
             // 
             // 退出系统ToolStripMenuItem
             // 
             this.退出系统ToolStripMenuItem.Name = "退出系统ToolStripMenuItem";
-            this.退出系统ToolStripMenuItem.Size = new System.Drawing.Size(138, 24);
+            this.退出系统ToolStripMenuItem.Size = new System.Drawing.Size(122, 22);
             this.退出系统ToolStripMenuItem.Text = "退出系统";
             this.退出系统ToolStripMenuItem.Click += new System.EventHandler(this.退出系统ToolStripMenuItem_Click);
             // 
@@ -690,6 +699,23 @@
             this.lab_ShowError.Size = new System.Drawing.Size(397, 30);
             this.lab_ShowError.TabIndex = 39;
             this.lab_ShowError.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // button7
+            // 
+            this.button7.BackColor = System.Drawing.Color.Transparent;
+            this.button7.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.button7.Enabled = false;
+            this.button7.FlatAppearance.BorderSize = 0;
+            this.button7.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button7.ForeColor = System.Drawing.Color.Black;
+            this.button7.Location = new System.Drawing.Point(9, 240);
+            this.button7.Margin = new System.Windows.Forms.Padding(3, 1, 3, 1);
+            this.button7.Name = "button7";
+            this.button7.Size = new System.Drawing.Size(205, 41);
+            this.button7.TabIndex = 23;
+            this.button7.Text = "OOB计数清空";
+            this.button7.UseVisualStyleBackColor = false;
+            this.button7.Click += new System.EventHandler(this.button7_Click);
             // 
             // Tiering_Frm
             // 
@@ -791,6 +817,7 @@
         private System.Windows.Forms.Button button18;
         private System.Windows.Forms.Button button6;
         private System.Windows.Forms.Label lab_ShowError;
+        private System.Windows.Forms.Button button7;
     }
 }
 
