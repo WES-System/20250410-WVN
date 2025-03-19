@@ -134,6 +134,21 @@
   <ItemGroup>
     <Compile Include="AppConfigAccess.cs" />
     <Compile Include="AutoSizeForm.cs" />
+    <Compile Include="Common\Appenderref_XmlMessage.cs" />
+    <Compile Include="Common\Appender_XmlMessage.cs" />
+    <Compile Include="Common\Filter_XmlMessage.cs" />
+    <Compile Include="Common\FreeSqlDatabaseToLog4netXmlString.cs" />
+    <Compile Include="Common\Layout_XmlMessage.cs" />
+    <Compile Include="Common\LevelMax_XmlMessage.cs" />
+    <Compile Include="Common\LevelMin_XmlMessage.cs" />
+    <Compile Include="Common\Level_XmlMessage.cs" />
+    <Compile Include="Common\LockingModel_XmlMessage.cs" />
+    <Compile Include="Common\Log4net_XmlMessage.cs" />
+    <Compile Include="Common\Logger_XmlMessage.cs" />
+    <Compile Include="Common\Param_XmlMessage.cs" />
+    <Compile Include="Common\RemoteClients.cs" />
+    <Compile Include="Common\Root_XmlMessage.cs" />
+    <Compile Include="Common\TcpIpServer.cs" />
     <Compile Include="Helper\IniHelper.cs" />
     <Compile Include="Helper\XmlHelper.cs" />
     <Compile Include="Models\Global.cs" />
@@ -213,6 +228,7 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.map</DependentUpon>
     </Compile>
+    <Compile Include="Common\XMLFile1.cs" />
     <EmbeddedResource Include="View\HelpForm.resx">
       <DependentUpon>HelpForm.cs</DependentUpon>
       <SubType>Designer</SubType>
@@ -272,6 +288,9 @@
     <None Include="Service References\ServiceReference\Tiering.ServiceReference.AllocateSonyKeysResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\ServiceReference\Tiering.ServiceReference.BatchUploadUSNInfoResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\ServiceReference\Tiering.ServiceReference.BindingUSNRIPalletIDResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -291,6 +310,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ServiceReference\Tiering.ServiceReference.clsCA210OffsetResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceReference\Tiering.ServiceReference.clsCompareItem.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ServiceReference\Tiering.ServiceReference.clsDcsChassisInfo.datasource">
@@ -372,6 +394,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ServiceReference\Tiering.ServiceReference.clsWSInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceReference\Tiering.ServiceReference.CompareResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ServiceReference\Tiering.ServiceReference.CompleteResponse.datasource">
@@ -515,10 +540,16 @@
     <None Include="Service References\ServiceReference\Tiering.ServiceReference.RecordESOPInfoResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\ServiceReference\Tiering.ServiceReference.Register2SLabelResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\ServiceReference\Tiering.ServiceReference.RequstJDMD3FileJobResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ServiceReference\Tiering.ServiceReference.RosaSwPoNackRuleCheckResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceReference\Tiering.ServiceReference.RtnCallApiData.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ServiceReference\Tiering.ServiceReference.stcD2PickUpReturn.datasource">
@@ -542,7 +573,16 @@
     <None Include="Service References\ServiceReference\Tiering.ServiceReference.UploadMTDLResultResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\ServiceReference\Tiering.ServiceReference.UploadOCRInfoWithPCB2DBarcode1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\ServiceReference\Tiering.ServiceReference.UploadPcbLotResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceReference\Tiering.ServiceReference.UploadPcbLotWith2DBarcodeincludeUnsealDate1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceReference\Tiering.ServiceReference.UploadPcbLotWithPCB2DBarcode1.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ServiceReference\Tiering.ServiceReference.UploadTestDataResponse.datasource">

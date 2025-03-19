@@ -40,9 +40,9 @@ namespace Tiering
             if (instance == null)
             {
                 Tiering_Frm Tiering_Frm = new Tiering_Frm();
-                Application.Run(Tiering_Frm);
-                //MainForm main = new MainForm();
-                //Application.Run(main);
+                //Application.Run(Tiering_Frm);
+                MainForm main = new MainForm();
+                Application.Run(main);
             }
             else
             {

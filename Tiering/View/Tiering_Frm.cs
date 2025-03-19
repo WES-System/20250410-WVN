@@ -347,17 +347,7 @@ namespace Tiering
         {
             try
             {
-                if (listBox_Codes.Items.Count > 0)
-                {
-                    listBox_Codes.BeginInvoke(new MethodInvoker(delegate { listBox_Codes.Items.Clear(); }));
-                }
-                if (SerialNumbers.Count > 0)
-                {
-                    foreach (var item in SerialNumbers)
-                    {
-                        listBox_Codes.BeginInvoke(new MethodInvoker(delegate { listBox_Codes.Items.Add(item); }));
-                    }
-                }
+
             }
             catch (Exception ex)
             {
@@ -943,35 +933,7 @@ namespace Tiering
                             Thread.Sleep(100);
                             if (isUserOutBoxInspectResult)
                             {
-                                if (listBox_OutBoxResult.Items.Count > 0)
-                                {
-                                    for (int i = 0; i < listBox_OutBoxResult.Items.Count; i++)
-                                    {
 
-                                        if (listBox_OutBoxResult.Items[i].ToString().Contains(SNcompare))
-                                        {
-                                            wxBoxResult = listBox_OutBoxResult.Items[i].ToString();
-                                            listBox_OutBoxResult.BeginInvoke(new Action(() => { listBox_OutBoxResult.Items.RemoveAt(i); }));
-                                        }
-                                    }
-                                    //wxBoxResult = listBox_OutBoxResult.Items[0].ToString();
-                                    //Task.Run(() => { UpdateListCode(listBox_OutBoxResult, false, null); });
-                                    if (wxBoxResult.Contains("WXOK-") && wxBoxResult.Contains(SNcompare))
-                                    {
-                                        _logger.Info($"1.外箱结果OK2.码垛：{SNcompare}--外箱：{wxBoxResult}");
-                                        outBoxResult = "OK";
-                                    }
-                                    else
-                                    {
-                                        outBoxResult = "NG";
-                                        _logger.Info($"1.外箱结果NG2.外箱条码和码垛条码不一致，码垛：{SNcompare}--外箱：{wxBoxResult}");
-                                    }
-                                }
-                                else
-                                {
-                                    _logger.Info($"未收到外箱检测的结果");
-                                    outBoxResult = "NG";
-                                }
                             }
                             else
                             {
@@ -1013,13 +975,11 @@ namespace Tiering
         private void _robotServer_DisconnectEventHandler(LocalEndclient obj)
         {
             _logger.Info($"{obj.IP}:{obj.Port}断开连接。");
-            listBox_CommunicationStatus.BeginInvoke(new Action(() => { listBox_CommunicationStatus.Items.Add($"{obj.IP}:{obj.Port} UR断开连接"); }));
             _robotEndclients.Remove(obj.IP);
         }
         private void _robotServer_ConnectEventHandler(LocalEndclient obj)
         {
             _logger.Info($"{obj.IP}:{obj.Port}连接成功。");
-            listBox_CommunicationStatus.BeginInvoke(new Action(() => { listBox_CommunicationStatus.Items.Add($"{obj.IP}:{obj.Port} UR连接成功"); }));
             _robotEndclients.Add(obj.IP, obj);
         }
 
@@ -1041,7 +1001,7 @@ namespace Tiering
             var logPattern1 = "%d{yyyy-MM-dd HH:mm:ss} --%-5p: %m%n";
             var textBox_logAppender1 = new TextBoxBaseAppender("agvstate")
             {
-                TextBox = AGVTextBox,//注释后 就只有文件log  
+                //TextBox = AGVTextBox,//注释后 就只有文件log  
                 Layout = new PatternLayout(logPattern1)
             };
             //相当于root标签下的   <appender-ref ref="LogFile" />  
@@ -1193,78 +1153,78 @@ namespace Tiering
                 string wistronSystemResult;
 
 
-                //string checkResult = soapClient.CheckRoute(str, "SN");
-                //_logger.Debug($"USN：{str}系统获取 MIS CheckRoute 的结果 :{checkResult}");
-                //if (checkResult == "OK")
-                //{
-                //    return wistronSystemResult = "OK";
-                //}
-                //else
-                //{
-                //    return wistronSystemResult = "NG";
-                //}
-
-                #region OOB
-
-                wistronSystemResult = soapClient.DynamicDBFunction("FUNC_WHLCSRACK", "AO",
-                                    new ServiceReference.clsDynamicParameter[] {
-                                            new ServiceReference.clsDynamicParameter() {strParam = "",strValue = str}});
-                _logger.Debug($"USN：{str}系统获取 MIS DynamicDBFunction 的结果 :{wistronSystemResult}");
-                //  string checkResult = soapClient.CheckRoute(str, "SN");
-                if (!string.IsNullOrEmpty(wistronSystemResult))
+                string checkResult = soapClient.CheckRoute(str, "SN");
+                _logger.Debug($"USN：{str}系统获取 MIS CheckRoute 的结果 :{checkResult}");
+                if (checkResult == "OK")
                 {
-                    if (wistronSystemResult.Contains("05") || wistronSystemResult.Contains("06") || wistronSystemResult.Contains("07")
-                         || wistronSystemResult.Contains("08") || wistronSystemResult.Contains("09"))
-
-                    {
-                        string checkResult = soapClient.CheckRoute(str, "SN");
-                        _logger.Debug($"USN：{str}系统获取 MIS CheckRoute 的结果 :{checkResult}");
-                        if (checkResult == "OK")
-                        {
-                            return wistronSystemResult;
-                        }
-                        else if (checkResult.Contains("MQC"))
-                        {
-                            return wistronSystemResult = "OOB";
-                        }
-                        else
-                        {
-                            return wistronSystemResult = "NG";
-                        }
-                    }
-                    else if (wistronSystemResult == "OOB" || wistronSystemResult == "QE")
-                    {
-                        return wistronSystemResult = "OOB";
-                    }
-                    else if (wistronSystemResult == "NG")
-                    {
-                        return wistronSystemResult = "NG";
-                    }
-                    else if (wistronSystemResult.Contains("empty"))
-                    {
-                        _logger.Info($"USN：{str}系统获取 MIS CheckRoute 的结果 :为空赋值为EMP");
-                        //   return wistronSystemResult = "0508JEM";
-                        return wistronSystemResult = "EMP";
-                    }
-
+                    return wistronSystemResult = "OK";
                 }
                 else
                 {
-                    //if (wistronSystemResult.Contains("empty") || string.IsNullOrEmpty(wistronSystemResult))//添加在没有返回架位的时候也将机台放到架位上
-                    //{
-
-                    //    _logger.Info($"USN：{str}系统获取 MIS CheckRoute 的结果 :为空赋值到0508架位");
-                    //    return wistronSystemResult = "0508JEM";
-                    //}
-                    //else
-                    //{
                     return wistronSystemResult = "NG";
-                    //  }
                 }
+
+                #region OOB
+
+                //wistronSystemResult = soapClient.DynamicDBFunction("FUNC_WHLCSRACK", "AO",
+                //                    new ServiceReference.clsDynamicParameter[] {
+                //                            new ServiceReference.clsDynamicParameter() {strParam = "",strValue = str}});
+                //_logger.Debug($"USN：{str}系统获取 MIS DynamicDBFunction 的结果 :{wistronSystemResult}");
+                ////  string checkResult = soapClient.CheckRoute(str, "SN");
+                //if (!string.IsNullOrEmpty(wistronSystemResult))
+                //{
+                //    if (wistronSystemResult.Contains("05") || wistronSystemResult.Contains("06") || wistronSystemResult.Contains("07")
+                //         || wistronSystemResult.Contains("08") || wistronSystemResult.Contains("09"))
+
+                //    {
+                //        string checkResult = soapClient.CheckRoute(str, "SN");
+                //        _logger.Debug($"USN：{str}系统获取 MIS CheckRoute 的结果 :{checkResult}");
+                //        if (checkResult == "OK")
+                //        {
+                //            return wistronSystemResult;
+                //        }
+                //        else if (checkResult.Contains("MQC"))
+                //        {
+                //            return wistronSystemResult = "OOB";
+                //        }
+                //        else
+                //        {
+                //            return wistronSystemResult = "NG";
+                //        }
+                //    }
+                //    else if (wistronSystemResult == "OOB" || wistronSystemResult == "QE")
+                //    {
+                //        return wistronSystemResult = "OOB";
+                //    }
+                //    else if (wistronSystemResult == "NG")
+                //    {
+                //        return wistronSystemResult = "NG";
+                //    }
+                //    else if (wistronSystemResult.Contains("empty"))
+                //    {
+                //        _logger.Info($"USN：{str}系统获取 MIS CheckRoute 的结果 :为空赋值为EMP");
+                //        //   return wistronSystemResult = "0508JEM";
+                //        return wistronSystemResult = "EMP";
+                //    }
+
+                //}
+                //else
+                //{
+                //    //if (wistronSystemResult.Contains("empty") || string.IsNullOrEmpty(wistronSystemResult))//添加在没有返回架位的时候也将机台放到架位上
+                //    //{
+
+                //    //    _logger.Info($"USN：{str}系统获取 MIS CheckRoute 的结果 :为空赋值到0508架位");
+                //    //    return wistronSystemResult = "0508JEM";
+                //    //}
+                //    //else
+                //    //{
+                //    return wistronSystemResult = "NG";
+                //    //  }
+                //}
 
                 #endregion
 
-                return wistronSystemResult = "NG";
+                //return wistronSystemResult = "NG";
 
                 #endregion
 
@@ -1304,7 +1264,7 @@ namespace Tiering
         private void mServer_ConnectEventHandler1(LocalEndclient oo)
         {
             _logger.Info($"{oo.IP}:{oo.Port}连接成功。");
-            listBox_CommunicationStatus.BeginInvoke(new Action(() => { listBox_CommunicationStatus.Items.Add($"{oo.IP}:{oo.Port} 外箱连接成功"); }));
+            //listBox_CommunicationStatus.BeginInvoke(new Action(() => { listBox_CommunicationStatus.Items.Add($"{oo.IP}:{oo.Port} 外箱连接成功"); }));
             _localEndclients1.Add(oo.IP, oo);
         }
         /// <summary>
@@ -1314,7 +1274,7 @@ namespace Tiering
         private void mServer_DisconnectEventHandler1(LocalEndclient oo)
         {
             _logger.Info($"{oo.IP}:{oo.Port}断开连接。");
-            listBox_CommunicationStatus.BeginInvoke(new Action(() => { listBox_CommunicationStatus.Items.Add($"{oo.IP}:{oo.Port} 外箱连接失败"); }));
+            //listBox_CommunicationStatus.BeginInvoke(new Action(() => { listBox_CommunicationStatus.Items.Add($"{oo.IP}:{oo.Port} 外箱连接失败"); }));
             _localEndclients1.Remove(oo.IP);
         }
         /// <summary>
@@ -1344,7 +1304,7 @@ namespace Tiering
                     if (MsgFromClient.Contains("-"))
                     {
                         //outBoxInspectResults.Add(MsgFromClient);
-                        UpdateListCode(listBox_OutBoxResult, true, MsgFromClient);
+                        //UpdateListCode(listBox_OutBoxResult, true, MsgFromClient);
                     }
                 }
 
@@ -1536,139 +1496,6 @@ namespace Tiering
         }
         #endregion
 
-        private void Button1_Click(object sender, EventArgs e)
-        {
-            Login_Form login_Form = new Login_Form();
-            switch (login_Form.ShowDialog())
-            {
-                case DialogResult.OK:
-                    if (button18.Text == "入库机台优先")
-                    {
-                        //    string[] usercode = new string[2]
-                        //    {
-                        //start1,
-                        //endOOB
-                        //    };
-                        List<TaskLocation> usercode = new List<TaskLocation>
-                        {
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = start1 },
-                            new TaskLocation { seq = 1, type = Global.TYPE, code = endOOB }
-                        };
-                        CreateTask(start1 + "SD1", AA6, usercode, 1, "x");
-                        A_logger.Error("手动发1号车，OOB机台");
-                    }
-                    else
-                    {
-                        //    string[] usercode2 = new string[2]
-                        //    {
-                        //start1,
-                        //"E9K"
-                        //    };
-                        List<TaskLocation> usercode2 = new List<TaskLocation>
-                        {
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = start1 },
-                            new TaskLocation { seq = 1, type = Global.TYPE, code = end1 }
-                        };
-                        CreateTask(start1 + "SD1", AA6, usercode2, 1, "x");
-                        A_logger.Error("手动发1号车，入库机台");
-                    }
-                    break;
-                case DialogResult.No:
-                    MessageBox.Show("密码错误！");
-                    break;
-            }
-        }
-        private void button2_Click(object sender, EventArgs e)
-        {//2号发车
-            Login_Form login = new Login_Form();
-            DialogResult result = login.ShowDialog();
-            if (result == DialogResult.OK)
-            {
-                if (button18.Text == "入库机台优先")
-                {
-//                    string[] pushCode = new string[]
-//{
-//                    start2,
-//                    "E9K"
-//};
-                    List<TaskLocation> pushCode = new List<TaskLocation>
-                        {
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = start2 },
-                            new TaskLocation { seq = 1, type = Global.TYPE, code = end1 }
-                        };
-                    CreateTask(start1 + "SD2", AA6, pushCode, 2, "x");
-
-                    A_logger.Error("手动发2号车，OOB机台");
-                }
-                else
-                {
-                   // string[] pushCode = new string[]
-                   //{
-                   // start2,
-                   //     endOOB ,
-                   //};
-                    List<TaskLocation> pushCode = new List<TaskLocation>
-                        {
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = start2 },
-                            new TaskLocation { seq = 1, type = Global.TYPE, code = end1 }
-                        };
-                    CreateTask(start1 + "SD2", AA6, pushCode, 2, "x");
-                    A_logger.Error("手动发2号车，入库机台");
-                }
-
-            }
-            else if (result == DialogResult.No)
-            {
-                MessageBox.Show("密码错误！");
-            }
-        }
-
-        private void button3_Click_2(object sender, EventArgs e)
-        {//手动发3号00b车
-            Login_Form login = new Login_Form();
-            DialogResult result = login.ShowDialog();
-            if (result == DialogResult.OK)
-            {
-
-                if (button18.Text == "入库机台优先")
-                {
-                    //     string[] pushCode32 = new string[]
-                    //{
-
-                    //             start3,
-                    //              endOOB ,
-                    //};
-                    List<TaskLocation> pushCode32 = new List<TaskLocation>
-                        {
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = start3 },
-                            new TaskLocation { seq = 1, type = Global.TYPE, code = endOOB }
-                        };
-                    CreateTask(start3 + "SD3", AA6, pushCode32, 3, "OOB");
-                    statecode = kstart3;
-                    // _mServer1.SendString("Go #3 OK", _robotClient.mSocket);
-                    A_logger.Error("自动拉走OOB货架");
-                }
-                else
-                {
-                //    string[] pushCode = new string[]
-                //{
-                //            start3,
-                //            "E9K",
-                //};
-                    List<TaskLocation> pushCode = new List<TaskLocation>
-                        {
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = start3 },
-                            new TaskLocation { seq = 1, type = Global.TYPE, code = end1 }
-                        };
-                    CreateTask(start3 + "SD3", AA6, pushCode, 3, "x");
-                    A_logger.Error("手动发3号车，入库机台");
-                }
-            }
-            else if (result == DialogResult.No)
-            {
-                MessageBox.Show("密码错误！");
-            }
-        }
         private void button17_Click(object sender, EventArgs e)
         {//手动补3号货架
             Login_Form login = new Login_Form();
@@ -1703,36 +1530,7 @@ namespace Tiering
             DialogResult result = login.ShowDialog();
             if (result == DialogResult.OK)
             {
-                if (button18.Text == "入库机台优先")
-                {
-                    //        string[] pushCode = new string[]
-                    //{
-                    //        start4,
-                    //        "E9K",
-                    //};
-                    List<TaskLocation> pushCode = new List<TaskLocation>
-                        {
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = start4 },
-                            new TaskLocation { seq = 1, type = Global.TYPE, code = endOOB }
-                        };
-                    CreateTask(start1 + "SD4", AA6, pushCode, 4, "x");
-                    A_logger.Error("手动发4号车，OOB机台");
-                }
-                else
-                {
-                   // string[] pushCode = new string[]
-                   //{
-                   // start4,
-                   //     endOOB ,
-                   //};
-                    List<TaskLocation> pushCode = new List<TaskLocation>
-                        {
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = start4 },
-                            new TaskLocation { seq = 1, type = Global.TYPE, code = end1 }
-                        };
-                    CreateTask(start1 + "SD4", AA6, pushCode, 4, "x");
-                    A_logger.Error("手动发4号车，入库机台");
-                }
+                
             }
             else if (result == DialogResult.No)
             {
@@ -1746,36 +1544,7 @@ namespace Tiering
             DialogResult result = login.ShowDialog();
             if (result == DialogResult.OK)
             {
-                if (button18.Text == "入库机台优先")
-                {
-                    //string[] pushCode = new string[]
-                    //{
-                    //start5,
-                    //"E9K",
-                    //};
-                    List<TaskLocation> pushCode = new List<TaskLocation>
-                        {
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = start5 },
-                            new TaskLocation { seq = 1, type = Global.TYPE, code = end1 }
-                        };
-                    CreateTask(start1 + "SD5", AA6, pushCode, 5, "x");
-                    A_logger.Error("手动发5号车，OOB机台");
-                }
-                else
-                {
-                    // string[] pushCode = new string[]
-                    //{
-                    // start5,
-                    //    endOOB ,
-                    //};
-                    List<TaskLocation> pushCode = new List<TaskLocation>
-                        {
-                            new TaskLocation { seq = 0, type = Global.TYPE, code = start5 },
-                            new TaskLocation { seq = 1, type = Global.TYPE, code = end1 }
-                        };
-                    CreateTask(start1 + "SD5", AA6, pushCode, 5, "x");
-                    A_logger.Error("手动发5号车,入库机台");
-                }
+                
 
             }
             else if (result == DialogResult.No)
@@ -1792,9 +1561,9 @@ namespace Tiering
             SerialNumbers.Clear();
             //outBoxInspectResults.Clear();
             TB_Log.Text = null;
-            AGVTextBox.Text = null;
-            listBox_Codes.BeginInvoke(new MethodInvoker(delegate { listBox_Codes.Items.Clear(); }));
-            listBox_OutBoxResult.BeginInvoke(new MethodInvoker(delegate { listBox_OutBoxResult.Items.Clear(); }));
+            //AGVTextBox.Text = null;
+            //listBox_Codes.BeginInvoke(new MethodInvoker(delegate { listBox_Codes.Items.Clear(); }));
+            //listBox_OutBoxResult.BeginInvoke(new MethodInvoker(delegate { listBox_OutBoxResult.Items.Clear(); }));
             //  listBox_UsableCodes.Items.Clear();
             _logger.Warn("数据已清空");
 
@@ -1841,16 +1610,16 @@ namespace Tiering
             {
                 if (agv_dispatch)
                 {
-                    this.AGV_dispatch_.BackColor = Color.Gray;
-                    this.AGV_dispatch_.Text = "启用AGV";
+                    //this.AGV_dispatch_.BackColor = Color.Gray;
+                    //this.AGV_dispatch_.Text = "启用AGV";
                     isUseAGV = false;
                     _logger.Warn("屏蔽AGV，不对AGV RCS2000请求发车，不进行发车");
                     agv_dispatch = false;
                 }
                 else
                 {
-                    this.AGV_dispatch_.BackColor = Color.Green;
-                    this.AGV_dispatch_.Text = "关闭AGV";
+                    //this.AGV_dispatch_.BackColor = Color.Green;
+                    //this.AGV_dispatch_.Text = "关闭AGV";
                     isUseAGV = true;
                     _logger.Warn("调用真实AGV，请予配置文件中检查模板信息");
 
@@ -1871,8 +1640,8 @@ namespace Tiering
             {
                 if (mock_data)
                 {
-                    this.Mock_data_.BackColor = Color.Gray;
-                    this.Mock_data_.Text = "启用手臂模拟";
+                    //this.Mock_data_.BackColor = Color.Gray;
+                    //this.Mock_data_.Text = "启用手臂模拟";
                     isRobotTest = false;
                     _logger.Warn("进行真实机台判断：");
 
@@ -1880,8 +1649,8 @@ namespace Tiering
                 }
                 else
                 {
-                    this.Mock_data_.BackColor = Color.Green;
-                    this.Mock_data_.Text = "关闭手臂模拟";
+                    //this.Mock_data_.BackColor = Color.Green;
+                    //this.Mock_data_.Text = "关闭手臂模拟";
                     isRobotTest = true;
                     _logger.Warn("使用模拟数据中：");
 
@@ -1904,16 +1673,16 @@ namespace Tiering
             {
                 if (test_results)
                 {
-                    this.Test_results_.BackColor = Color.Gray;
-                    this.Test_results_.Text = "启用外箱检测";
+                    //this.Test_results_.BackColor = Color.Gray;
+                    //this.Test_results_.Text = "启用外箱检测";
                     isUserOutBoxInspectResult = false;
                     _logger.Warn("外箱检测结果不计入判断：");
                     test_results = false;
                 }
                 else
                 {
-                    this.Test_results_.BackColor = Color.Green;
-                    this.Test_results_.Text = "关闭外箱检测";
+                    //this.Test_results_.BackColor = Color.Green;
+                    //this.Test_results_.Text = "关闭外箱检测";
                     isUserOutBoxInspectResult = true;
                     //produceSN.Clear();
                     //listBox_Codes.Items.Clear();
@@ -2325,7 +2094,7 @@ namespace Tiering
             if (SerialNumbers.Count > 0)
             {
                 SerialNumbers.Clear();
-                listBox_Codes.BeginInvoke(new MethodInvoker(delegate { listBox_Codes.Items.Clear(); }));
+                //listBox_Codes.BeginInvoke(new MethodInvoker(delegate { listBox_Codes.Items.Clear(); }));
                 _logger.Info("手动删除所有SN");
             }
 
@@ -2354,18 +2123,18 @@ namespace Tiering
 
         private void btn_MDeleteOutBoxResult_Click(object sender, EventArgs e)
         {
-            if (listBox_OutBoxResult.SelectedIndex >= 0)
-            {
-                //outBoxInspectResults.RemoveAt(listBox_OutBoxResult.SelectedIndex);
-                listBox_OutBoxResult.BeginInvoke(new Action(() =>
-                {
-                    listBox_OutBoxResult.Items.RemoveAt(listBox_OutBoxResult.SelectedIndex);
-                }));
-            }
-            else
-            {
-                MessageBox.Show("选中外箱结果");
-            }
+            //if (listBox_OutBoxResult.SelectedIndex >= 0)
+            //{
+            //    //outBoxInspectResults.RemoveAt(listBox_OutBoxResult.SelectedIndex);
+            //    listBox_OutBoxResult.BeginInvoke(new Action(() =>
+            //    {
+            //        listBox_OutBoxResult.Items.RemoveAt(listBox_OutBoxResult.SelectedIndex);
+            //    }));
+            //}
+            //else
+            //{
+            //    MessageBox.Show("选中外箱结果");
+            //}
         }
 
         private void button18_Click(object sender, EventArgs e)
@@ -2399,27 +2168,27 @@ namespace Tiering
                 kstart5 = list[0].KStart5;
                 model2 = list[0].AGVmodel2;
                 txtvalue = list[0].Txtvalue;
-                if (button18.Text == "入库机台优先")
-                {
-                    button18.Text = "oob机台优先";
-                    button18.BackColor = Color.GreenYellow;
-                    txtvalue = "5";         //发送手臂寄存器值，1表示靠前的3个位置
-                    list[0].Txtvalue = txtvalue;                  //发送手臂寄存器值，1表示靠前的3个位置
-                    //buttontxtchange();
-                    writeXML(list);         //保存到配置文件
-                }
-                else
-                {
-                    if (button18.Text == "oob机台优先")
-                    {
-                        button18.Text = "入库机台优先";
-                        button18.BackColor = Color.Green;
-                        txtvalue = "1";         //发送手臂寄存器值，1表示靠前的3个位置
-                        list[0].Txtvalue = txtvalue;
-                        //buttontxtchange();                  //发送手臂寄存器值，1表示靠前的3个位置
-                        writeXML(list);         ////保存到配置文件
-                    }
-                }
+                //if (button18.Text == "入库机台优先")
+                //{
+                //    button18.Text = "oob机台优先";
+                //    button18.BackColor = Color.GreenYellow;
+                //    txtvalue = "5";         //发送手臂寄存器值，1表示靠前的3个位置
+                //    list[0].Txtvalue = txtvalue;                  //发送手臂寄存器值，1表示靠前的3个位置
+                //    //buttontxtchange();
+                //    writeXML(list);         //保存到配置文件
+                //}
+                //else
+                //{
+                //    if (button18.Text == "oob机台优先")
+                //    {
+                //        button18.Text = "入库机台优先";
+                //        button18.BackColor = Color.Green;
+                //        txtvalue = "1";         //发送手臂寄存器值，1表示靠前的3个位置
+                //        list[0].Txtvalue = txtvalue;
+                //        //buttontxtchange();                  //发送手臂寄存器值，1表示靠前的3个位置
+                //        writeXML(list);         ////保存到配置文件
+                //    }
+                //}
 
             }
             else if (result == DialogResult.No)
@@ -2435,15 +2204,15 @@ namespace Tiering
         private void 删除所有条码ToolStripMenuItem_Click(object sender, EventArgs e)
         {
             SerialNumbers.Clear();
-            listBox_Codes.BeginInvoke(new MethodInvoker(delegate { listBox_Codes.Items.Clear(); }));
+            //listBox_Codes.BeginInvoke(new MethodInvoker(delegate { listBox_Codes.Items.Clear(); }));
         }
 
         private void 删除所有外箱结果ToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            listBox_OutBoxResult.BeginInvoke(new Action(() =>
-            {
-                listBox_OutBoxResult.Items.Clear();
-            }));
+            //listBox_OutBoxResult.BeginInvoke(new Action(() =>
+            //{
+            //    listBox_OutBoxResult.Items.Clear();
+            //}));
         }
 
         private void 退出系统ToolStripMenuItem_Click(object sender, EventArgs e)

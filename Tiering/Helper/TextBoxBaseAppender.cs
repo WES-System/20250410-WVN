@@ -78,7 +78,7 @@ namespace Tiering
         }
         private void printf(string str)
         {
-            this._textBox.Font = new Font("黑体", 8, FontStyle.Regular);
+            this._textBox.Font = new Font("微软雅黑", 10, FontStyle.Regular);
             this._textBox.SelectionColor = Color.Green;
             //若是超过N行 则清除  
             if (_textBox.Lines.Length > 500)

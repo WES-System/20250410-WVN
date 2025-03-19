@@ -19,11 +19,11 @@
     <ServiceContractMappings />
   </ClientOptions>
   <MetadataSources>
-    <MetadataSource Address="http://10.60.203.50/tester.webservice/webservice.asmx" Protocol="http" SourceId="1" />
+    <MetadataSource Address="http://10.69.226.109/tester.webservice/webservice.asmx" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="webservice1.disco" MetadataType="Disco" ID="4bab8dba-83e8-46f4-a79f-971338c96b89" SourceId="1" SourceUrl="http://10.60.203.50/tester.webservice/webservice.asmx?disco" />
-    <MetadataFile FileName="webservice1.wsdl" MetadataType="Wsdl" ID="e7878a32-d48b-4040-aaff-f922edb2f2fb" SourceId="1" SourceUrl="http://10.60.203.50/tester.webservice/webservice.asmx?wsdl" />
+    <MetadataFile FileName="webservice1.wsdl" MetadataType="Wsdl" ID="f89c5c50-af52-46a6-b17a-8699a1ece3d7" SourceId="1" SourceUrl="http://10.69.226.109/tester.webservice/webservice.asmx?wsdl" />
+    <MetadataFile FileName="webservice1.disco" MetadataType="Disco" ID="719c565c-53eb-4b76-b0a3-c84a6f314cab" SourceId="1" SourceUrl="http://10.69.226.109/tester.webservice/webservice.asmx?disco" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
