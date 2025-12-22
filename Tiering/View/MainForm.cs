@@ -214,7 +214,6 @@ namespace Tiering
 			InitConfigFiles();
 			InitTextBox();
 			InitSocket();
-
 			//InitMovePoint();
 		}
 
